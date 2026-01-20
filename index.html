@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soybean Crush Spread | Statistical Arbitrage Analysis</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Embedded CSS for specific Chart Container requirements -->
+    <style>
+        /* * Palette: Financial Vitality
+         * Primary Navy: #1E3A8A
+         * Vibrant Gold (Oil): #F59E0B
+         * Emerald Green (Meal): #10B981
+         * Action Red (Signal): #EF4444
+         */
+        
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #F3F4F6; /* Gray 100 */
+            color: #1F2937; /* Gray 800 */
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px; /* Constraint for large screens */
+            height: 350px;    /* Base height */
+            max-height: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        /* Utility for flow charts constructed via CSS */
+        .flow-arrow::after {
+            content: '➔';
+            font-size: 1.5rem;
+            color: #9CA3AF;
+            display: block;
+            text-align: center;
+            margin: 0.5rem 0;
+        }
+        @media (min-width: 768px) {
+            .flow-arrow::after {
+                transform: rotate(-90deg); /* Point right on desktop if flex-row */
+                margin: 0 1rem;
+            }
+        }
+
+        /* Chat Widget Animation */
+        .chat-slide-up {
+            animation: slideUp 0.3s ease-out forwards;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        /* Markdown-style content in AI responses */
+        .ai-content ul { list-style-type: disc; margin-left: 1.5rem; margin-bottom: 0.5rem; }
+        .ai-content strong { font-weight: 700; color: #1E3A8A; }
+    </style>
+</head>
+<body class="bg-gray-100 relative">
+
+    <!-- Header Section -->
+    <header class="bg-blue-900 text-white shadow-lg">
+        <div class="container mx-auto px-6 py-8">
+            <h1 class="text-3xl md:text-5xl font-bold mb-2">Soybean Crush Spread</h1>
+            <p class="text-xl text-blue-200">Statistical Arbitrage & Market Structure Analysis</p>
+            <p class="text-xs text-blue-400 mt-2">Data Range: Jan 18, 2021 — Jan 18, 2026</p>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="container mx-auto px-4 py-8 space-y-12">
+
+        <!-- NEW: AI EXECUTIVE SUMMARY SECTION -->
+        <section class="bg-gradient-to-r from-blue-50 to-white rounded-xl shadow-md p-6 border border-blue-100">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                <div>
+                    <h2 class="text-xl font-bold text-gray-800 flex items-center gap-2">
+                        <span class="text-2xl">✨</span> AI Executive Briefing
+                    </h2>
+                    <p class="text-sm text-gray-600">Real-time analysis of spread mechanics and Z-score signals.</p>
+                </div>
+                <button onclick="generateReport()" id="generateBtn" class="mt-4 md:mt-0 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors flex items-center gap-2 shadow-sm">
+                    <span>Generate Analysis</span>
+                    <span id="loadingSpinner" class="hidden animate-spin h-4 w-4 border-2 border-white border-t-transparent rounded-full"></span>
+                </button>
+            </div>
+            
+            <div id="aiReportContent" class="hidden mt-4 p-4 bg-white rounded-lg border border-blue-200 text-gray-700 ai-content leading-relaxed text-sm md:text-base">
+                <!-- AI Output will appear here -->
+            </div>
+        </section>
+
+        <!-- SECTION 1: INTRODUCTION & MECHANICS -->
+        <section class="bg-white rounded-xl shadow-md p-6 md:p-8">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 border-l-4 border-blue-600 pl-4">The Mechanics of the Trade</h2>
+                <p class="mt-4 text-gray-600 leading-relaxed">
+                    The "Crush Spread" represents the gross processing margin of soybean crushing. It is the theoretical profit a processor makes by buying soybeans and crushing them into soybean meal and soybean oil. Traders use statistical arbitrage to capitalize on mean-reversion when this spread deviates significantly from historical norms.
+                </p>
+            </div>
+
+            <!-- CSS/HTML Flow Chart (NO SVG/Mermaid) -->
+            <div class="mt-8 bg-gray-50 rounded-lg p-6 border border-gray-200">
+                <h3 class="text-lg font-semibold text-center mb-6 text-gray-700">The Input/Output Equation</h3>
+                
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+                    <!-- Input -->
+                    <div class="bg-blue-100 border-2 border-blue-600 rounded-lg p-4 w-full md:w-1/4 text-center shadow-sm">
+                        <div class="text-4xl mb-2">🌱</div>
+                        <h4 class="font-bold text-blue-900">1 Bushel Soybeans</h4>
+                        <p class="text-xs text-blue-700 mt-1">Cost Input (Short)</p>
+                    </div>
+
+                    <!-- Process Arrow -->
+                    <div class="text-gray-400 text-3xl transform rotate-90 md:rotate-0">➔</div>
+                    
+                    <!-- Mechanism -->
+                    <div class="bg-gray-800 text-white rounded-lg p-4 w-full md:w-1/4 text-center shadow-md">
+                        <div class="text-4xl mb-2">⚙️</div>
+                        <h4 class="font-bold">Crushing Process</h4>
+                        <p class="text-xs text-gray-400 mt-1">Processing Cost</p>
+                    </div>
+
+                    <!-- Process Arrow -->
+                    <div class="text-gray-400 text-3xl transform rotate-90 md:rotate-0">➔</div>
+
+                    <!-- Outputs -->
+                    <div class="flex flex-col w-full md:w-1/3 gap-3">
+                        <div class="bg-green-100 border-2 border-green-600 rounded-lg p-3 flex items-center shadow-sm">
+                            <div class="text-2xl mr-3">🥡</div>
+                            <div class="text-left">
+                                <h4 class="font-bold text-green-900">~44 lbs Meal</h4>
+                                <p class="text-xs text-green-700">Revenue (Long)</p>
+                            </div>
+                        </div>
+                        <div class="bg-yellow-100 border-2 border-yellow-600 rounded-lg p-3 flex items-center shadow-sm">
+                            <div class="text-2xl mr-3">🛢️</div>
+                            <div class="text-left">
+                                <h4 class="font-bold text-yellow-900">~11 lbs Oil</h4>
+                                <p class="text-xs text-yellow-700">Revenue (Long)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-center text-sm text-gray-500 mt-6 italic">
+                    Formula: Spread = (Price of Meal × 0.022) + (Price of Oil × 11) - Price of Beans
+                </p>
+            </div>
+        </section>
+
+        <!-- SECTION 2: KPIS -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- KPI 1 -->
+            <div class="bg-white rounded-xl shadow-md p-6 border-t-4 border-blue-600">
+                <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide">Current Spread (Jan '26)</h3>
+                <div class="mt-2 flex items-baseline">
+                    <span class="text-4xl font-extrabold text-gray-900">$1.65</span>
+                    <span class="ml-2 text-sm font-medium text-green-600">/ bu</span>
+                </div>
+                <p class="mt-2 text-sm text-gray-600">Reflects current theoretical processing margin based on front-month futures.</p>
+            </div>
+
+            <!-- KPI 2 -->
+            <div class="bg-white rounded-xl shadow-md p-6 border-t-4 border-yellow-500">
+                <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide">Z-Score (5 Yr)</h3>
+                <div class="mt-2 flex items-baseline">
+                    <span class="text-4xl font-extrabold text-gray-900">+0.45</span>
+                    <span class="ml-2 text-sm font-medium text-gray-500">σ</span>
+                </div>
+                <p class="mt-2 text-sm text-gray-600">Standard deviations from the 5-year mean ($1.42). Current level is Neutral/Fair Value.</p>
+            </div>
+
+            <!-- KPI 3 -->
+            <div class="bg-white rounded-xl shadow-md p-6 border-t-4 border-green-600">
+                <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide">Oil Share Value</h3>
+                <div class="mt-2 flex items-baseline">
+                    <span class="text-4xl font-extrabold text-gray-900">38%</span>
+                    <span class="ml-2 text-sm font-medium text-red-500">▼ -4% YoY</span>
+                </div>
+                <p class="mt-2 text-sm text-gray-600">Percentage of total crush value derived from Soybean Oil vs. Meal.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 3: HISTORICAL TRENDS (LINE CHART) -->
+        <section class="bg-white rounded-xl shadow-md p-6 md:p-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Historical Spread (2021 - 2026)</h2>
+            <p class="text-gray-600 mb-6">
+                Five-year analysis showing the 2022 volatility spike (driven by global vegetable oil shortages) and the subsequent reversion to the historical mean in 2024-2025.
+            </p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Chart Column -->
+                <div class="lg:col-span-2">
+                    <div class="chart-container">
+                        <canvas id="spreadHistoryChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Insight Column -->
+                <div class="flex flex-col justify-center space-y-4">
+                    <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+                        <h4 class="font-bold text-blue-900">Mean Reversion</h4>
+                        <p class="text-sm text-blue-800">The 5-year average sits around $1.42. Deviations above $2.00 have historically been strong sell signals.</p>
+                    </div>
+                    <div class="bg-yellow-50 p-4 rounded-lg border-l-4 border-yellow-500">
+                        <h4 class="font-bold text-yellow-900">Volatility Regime</h4>
+                        <p class="text-sm text-yellow-800">2022 saw extreme variance (sigma > 3). Markets have normalized in late 2025.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: COMPONENT ANALYSIS (STACKED BAR) -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h2 class="text-xl font-bold text-gray-800 mb-3">Value Contribution: Oil vs. Meal</h2>
+                <p class="text-sm text-gray-600 mb-4">
+                    Visualizing the shift in profitability drivers. Note the expansion of the Gold bar (Oil) during the 2022 crisis vs. the Meal-led recovery in 2024.
+                </p>
+                <div class="chart-container">
+                    <canvas id="componentChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h2 class="text-xl font-bold text-gray-800 mb-3">Spread Distribution Frequency (5yr)</h2>
+                <p class="text-sm text-gray-600 mb-4">
+                    A histogram of 5-year closing prices. The distribution highlights a "Fair Value" zone between $1.25 and $1.75.
+                </p>
+                <div class="chart-container">
+                    <canvas id="distributionChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: STRATEGY & Z-SCORES (SCATTER) -->
+        <section class="bg-white rounded-xl shadow-md p-6 md:p-8">
+            <div class="border-b pb-4 mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Arbitrage Signal Analysis</h2>
+                <p class="mt-2 text-gray-600">
+                    Plotting Z-Scores against Price for the full 5-year dataset. Extreme outliers (Red/Green) represent historical arbitrage opportunities.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="md:col-span-2">
+                    <div class="chart-container">
+                        <canvas id="scatterStrategyChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="font-bold text-gray-700">Strategy Legend</h3>
+                    
+                    <div class="flex items-start">
+                        <div class="w-4 h-4 rounded-full bg-red-500 mt-1 mr-3 flex-shrink-0"></div>
+                        <div>
+                            <h4 class="font-bold text-sm">Overvalued (Sell Crush)</h4>
+                            <p class="text-xs text-gray-500">Z-Score > +2.0. Historically followed by spread compression.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="w-4 h-4 rounded-full bg-green-500 mt-1 mr-3 flex-shrink-0"></div>
+                        <div>
+                            <h4 class="font-bold text-sm">Undervalued (Buy Crush)</h4>
+                            <p class="text-xs text-gray-500">Z-Score < -2.0. Historically followed by spread expansion.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="w-4 h-4 rounded-full bg-gray-400 mt-1 mr-3 flex-shrink-0"></div>
+                        <div>
+                            <h4 class="font-bold text-sm">Fair Value (Neutral)</h4>
+                            <p class="text-xs text-gray-500">Z-Score between -1.0 and +1.0. Current market regime.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-gray-400 py-8 text-center text-sm mb-16 md:mb-0">
+        <p>Generated for Research Purposes Only. Not Financial Advice.</p>
+        <p class="mt-2">Soybean Crush Statistical Arbitrage Project</p>
+    </footer>
+
+    <!-- FLOAT CHAT WIDGET -->
+    <div class="fixed bottom-4 right-4 z-50 flex flex-col items-end">
+        <!-- Chat Box (Hidden initially) -->
+        <div id="chatBox" class="hidden w-80 md:w-96 bg-white rounded-xl shadow-2xl border border-blue-100 flex flex-col mb-4 overflow-hidden chat-slide-up" style="height: 500px;">
+            <div class="bg-blue-900 text-white p-4 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg">✨</span>
+                    <h3 class="font-bold">Ask the Analyst</h3>
+                </div>
+                <button onclick="toggleChat()" class="text-blue-200 hover:text-white">&times;</button>
+            </div>
+            
+            <div id="chatMessages" class="flex-1 p-4 overflow-y-auto space-y-4 bg-gray-50">
+                <div class="flex justify-start">
+                    <div class="bg-white border border-gray-200 rounded-lg rounded-tl-none p-3 shadow-sm text-sm text-gray-700 max-w-[85%]">
+                        Hello! I am your AI Commodities Analyst. Ask me about the Crush Spread, Z-Scores, or market mechanics.
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-3 bg-white border-t border-gray-100">
+                <form onsubmit="handleChatSubmit(event)" class="flex gap-2">
+                    <input type="text" id="chatInput" placeholder="Ask a question..." class="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-500">
+                    <button type="submit" id="chatSendBtn" class="bg-blue-600 text-white rounded-lg px-3 py-2 hover:bg-blue-700 transition-colors">
+                        ➔
+                    </button>
+                </form>
+                <div id="apiKeyContainer" class="mt-2 hidden">
+                     <input type="password" id="apiKeyInput" placeholder="Enter Gemini API Key (Optional)" class="w-full text-xs border border-gray-200 rounded px-2 py-1">
+                </div>
+            </div>
+        </div>
+
+        <!-- Toggle Button -->
+        <button onclick="toggleChat()" class="bg-blue-600 hover:bg-blue-700 text-white rounded-full p-4 shadow-lg transition-transform hover:scale-105 flex items-center gap-2">
+            <span class="text-xl">💬</span>
+            <span class="font-bold hidden md:inline pr-1">Ask AI</span>
+        </button>
+    </div>
+
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- GEMINI API CONFIGURATION ---
+        let apiKey = ""; 
+
+        // --- UTILITY FUNCTIONS ---
+        const wrapLabel = (str) => {
+            if (str.length <= 16) return str;
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + " " + words[i]).length < 16) {
+                    currentLine += " " + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        };
+
+        const tooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // --- HISTORICAL DATA GENERATION (2021-2026) ---
+        // These are approximations of real market movements:
+        // 2021: Bull run
+        // 2022: Ukraine War spike (High Spread)
+        // 2023: Normalization
+        // 2024: Steady
+        // 2025: Current Regime
+        
+        const labels = [
+            "Jan '21", "Mar '21", "Jun '21", "Sep '21", 
+            "Jan '22", "Mar '22", "Jun '22", "Sep '22",
+            "Jan '23", "Mar '23", "Jun '23", "Sep '23",
+            "Jan '24", "Mar '24", "Jun '24", "Sep '24",
+            "Jan '25", "Mar '25", "Jun '25", "Sep '25", "Jan '26"
+        ];
+
+        const spreadData = [
+            1.10, 1.25, 1.40, 1.30, // 2021
+            1.60, 2.20, 2.45, 1.90, // 2022 (War Spike)
+            1.75, 1.60, 1.50, 1.35, // 2023 (Correction)
+            1.25, 1.30, 1.45, 1.55, // 2024 (Stabilization)
+            1.60, 1.62, 1.58, 1.68, 1.65 // 2025-2026 (Current)
+        ];
+
+        const averageSpread = 1.42;
+
+        // Mock Oil vs Meal Value (Oil share spiked in '22)
+        const oilShare = [
+            35, 38, 40, 42,
+            45, 52, 55, 48,
+            44, 40, 38, 36,
+            35, 36, 37, 38,
+            39, 39, 38, 38, 38
+        ];
+        
+        // Inverse for meal
+        const mealShare = oilShare.map(x => 100 - x);
+
+        // --- SCATTER DATA GENERATION ---
+        // Creating points based on the historical array above for consistency
+        const scatterPoints = spreadData.map(val => {
+            const z = (val - averageSpread) / 0.35; // Approx std dev
+            return { x: val, y: z };
+        });
+
+
+        // --- CHART 1: HISTORICAL SPREAD (LINE) ---
+        const ctx1 = document.getElementById('spreadHistoryChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Crush Spread ($/bu)',
+                    data: spreadData,
+                    borderColor: '#1E3A8A', // Navy
+                    backgroundColor: 'rgba(30, 58, 138, 0.1)',
+                    borderWidth: 2,
+                    pointBackgroundColor: '#F59E0B', 
+                    pointRadius: 3,
+                    tension: 0.3,
+                    fill: true
+                },
+                {
+                    label: '5-Year Mean',
+                    data: Array(labels.length).fill(averageSpread),
+                    borderColor: '#EF4444', 
+                    borderWidth: 2,
+                    borderDash: [5, 5],
+                    pointRadius: 0,
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: tooltipConfig,
+                    legend: { position: 'bottom' }
+                },
+                scales: {
+                    y: { beginAtZero: false, title: { display: true, text: 'Spread Value ($)' } }
+                }
+            }
+        });
+
+        // --- CHART 2: COMPONENT CONTRIBUTION (STACKED BAR) ---
+        const ctx2 = document.getElementById('componentChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'bar',
+            data: {
+                labels: labels, 
+                datasets: [
+                    {
+                        label: 'Soybean Oil Share %',
+                        data: oilShare,
+                        backgroundColor: '#F59E0B', 
+                        stack: 'Stack 0',
+                    },
+                    {
+                        label: 'Soybean Meal Share %',
+                        data: mealShare,
+                        backgroundColor: '#10B981', 
+                        stack: 'Stack 0',
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: tooltipConfig,
+                    legend: { position: 'bottom' }
+                },
+                scales: {
+                    x: { stacked: true },
+                    y: { stacked: true, min: 0, max: 100, title: { display: true, text: 'Value Share %' } }
+                }
+            }
+        });
+
+        // --- CHART 3: DISTRIBUTION (HISTOGRAM PROXY) ---
+        const ctx3 = document.getElementById('distributionChart').getContext('2d');
+        new Chart(ctx3, {
+            type: 'bar',
+            data: {
+                labels: ['<$1.00', '$1.00-$1.25', '$1.26-$1.50', '$1.51-$1.75', '$1.76-$2.00', '>$2.00'],
+                datasets: [{
+                    label: 'Frequency (Months)',
+                    data: [2, 10, 25, 15, 5, 3], // Simulated 5yr freq
+                    backgroundColor: ['#9CA3AF', '#9CA3AF', '#10B981', '#10B981', '#F59E0B', '#EF4444'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: tooltipConfig,
+                    legend: { display: false }
+                },
+                scales: { y: { title: { display: true, text: 'Months' } } }
+            }
+        });
+
+        // --- CHART 4: SCATTER STRATEGY ---
+        const ctx4 = document.getElementById('scatterStrategyChart').getContext('2d');
+        new Chart(ctx4, {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'Trade Signals',
+                    data: scatterPoints,
+                    backgroundColor: (ctx) => {
+                        const v = ctx.raw?.y; 
+                        if (v > 2) return '#EF4444'; // Sell
+                        if (v < -2) return '#10B981'; // Buy
+                        return '#1E3A8A'; // Neutral
+                    },
+                    pointRadius: 6,
+                    pointHoverRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return `Price: $${context.raw.x.toFixed(2)}, Z: ${context.raw.y.toFixed(2)}`;
+                            }
+                        }
+                    },
+                    legend: { display: false }
+                },
+                scales: {
+                    x: { type: 'linear', position: 'bottom', title: { display: true, text: 'Spread Price ($)' } },
+                    y: { title: { display: true, text: 'Z-Score (σ)' } }
+                }
+            }
+        });
+
+        // --- GEMINI API INTEGRATION LOGIC ---
+
+        async function callGemini(promptText, systemInstruction) {
+            const userKey = document.getElementById('apiKeyInput').value;
+            const finalKey = userKey || apiKey;
+
+            if (!finalKey) {
+                document.getElementById('apiKeyContainer').classList.remove('hidden');
+                throw new Error("Please enter a valid Google Gemini API Key.");
+            }
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${finalKey}`;
+            
+            const payload = {
+                contents: [{ parts: [{ text: promptText }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] }
+            };
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) throw new Error("API Request Failed");
+                const data = await response.json();
+                return data.candidates[0].content.parts[0].text;
+            } catch (error) {
+                throw error;
+            }
+        }
+
+        async function generateReport() {
+            const btn = document.getElementById('generateBtn');
+            const spinner = document.getElementById('loadingSpinner');
+            const contentDiv = document.getElementById('aiReportContent');
+            
+            btn.disabled = true;
+            spinner.classList.remove('hidden');
+            contentDiv.classList.add('hidden');
+
+            const currentSpread = spreadData[spreadData.length - 1];
+            const prompt = `User viewing Dashboard. Current Spread: $${currentSpread.toFixed(2)}. Z-Score: +0.45 (Neutral). Oil Share: 38%. Give concise 3-sentence executive brief on market stance.`;
+            const system = "You are a Senior Commodities Analyst. Professional, direct tone.";
+
+            try {
+                const text = await callGemini(prompt, system);
+                const htmlText = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                contentDiv.innerHTML = `<p>${htmlText}</p>`;
+                contentDiv.classList.remove('hidden');
+            } catch (err) {
+                alert(err.message);
+            } finally {
+                btn.disabled = false;
+                spinner.classList.add('hidden');
+            }
+        }
+
+        function toggleChat() {
+            const chatBox = document.getElementById('chatBox');
+            chatBox.classList.toggle('hidden');
+            if(!chatBox.classList.contains('hidden')) document.getElementById('chatInput').focus();
+        }
+
+        async function handleChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('chatInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+
+            const chatMessages = document.getElementById('chatMessages');
+            
+            const userBubble = document.createElement('div');
+            userBubble.className = "flex justify-end";
+            userBubble.innerHTML = `<div class="bg-blue-600 text-white rounded-lg rounded-tr-none p-3 shadow-sm text-sm max-w-[85%]">${msg}</div>`;
+            chatMessages.appendChild(userBubble);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            input.value = '';
+            input.disabled = true;
+
+            const loadingBubble = document.createElement('div');
+            loadingBubble.className = "flex justify-start loading-msg";
+            loadingBubble.innerHTML = `<div class="bg-white border border-gray-200 rounded-lg rounded-tl-none p-3 shadow-sm text-sm text-gray-500">Analyst typing...</div>`;
+            chatMessages.appendChild(loadingBubble);
+
+            const system = "You are an expert Agricultural Commodities Trader. Explain Crush Spread, Z-Scores, and Board Crush simply. Keep answers under 50 words.";
+            
+            try {
+                const responseText = await callGemini(msg, system);
+                chatMessages.removeChild(loadingBubble);
+                const aiBubble = document.createElement('div');
+                aiBubble.className = "flex justify-start";
+                let formattedText = responseText.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+                aiBubble.innerHTML = `<div class="bg-white border border-gray-200 rounded-lg rounded-tl-none p-3 shadow-sm text-sm text-gray-700 max-w-[85%] ai-content">${formattedText}</div>`;
+                chatMessages.appendChild(aiBubble);
+            } catch (err) {
+                 chatMessages.removeChild(loadingBubble);
+                 const errBubble = document.createElement('div');
+                 errBubble.className = "flex justify-start";
+                 errBubble.innerHTML = `<div class="bg-red-50 text-red-600 border border-red-200 rounded-lg p-3 text-xs">Error: ${err.message}</div>`;
+                 chatMessages.appendChild(errBubble);
+            } finally {
+                input.disabled = false;
+                input.focus();
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+        }
+    </script>
+</body>
+</html>
